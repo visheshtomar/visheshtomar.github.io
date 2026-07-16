@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishesh Tomar — Aviation Security &amp; Post-Quantum Cryptography</title>
+<meta name="description" content="Vishesh Tomar — Cybersecurity researcher working on quantum-safe migration for aviation communication systems (LDACS).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite-950:#12151a;
+    --graphite-900:#171b21;
+    --graphite-800:#1d232b;
+    --graphite-700:#272e38;
+    --hairline:#333c48;
+    --steel-400:#8a97a8;
+    --steel-300:#aab4c2;
+    --paper:#eceff3;
+    --amber:#e8a94a;
+    --amber-dim:#8a6a38;
+    --cyan:#5fb3b3;
+    --cyan-dim:#2f5c5c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--graphite-950);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* subtle grain / vignette on body */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:radial-gradient(ellipse at 50% -10%, rgba(95,179,179,0.06), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,21,26,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hairline);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:'IBM Plex Mono'; font-weight:600; font-size:15px; letter-spacing:0.02em;}
+  .brand span{color:var(--amber);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--steel-300);}
+  .navlinks a{text-decoration:none; transition:color .15s;}
+  .navlinks a:hover{color:var(--paper);}
+  @media (max-width:640px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:96px 0 72px; overflow:hidden;}
+  #latticeCanvas{
+    position:absolute; top:0; right:-8%; width:64%; height:100%;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--cyan); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--cyan);}
+  h1{
+    font-size:clamp(34px,5.2vw,54px); font-weight:600; letter-spacing:-0.01em;
+    max-width:620px; line-height:1.12; position:relative; z-index:2;
+  }
+  h1 em{font-style:normal; color:var(--amber);}
+  .hero-sub{
+    margin-top:22px; max-width:540px; color:var(--steel-300); font-size:17px; position:relative; z-index:2;
+  }
+  .hero-meta{
+    margin-top:30px; display:flex; flex-wrap:wrap; gap:10px 26px; font-family:'IBM Plex Mono';
+    font-size:13px; color:var(--steel-400); position:relative; z-index:2;
+  }
+  .hero-meta b{color:var(--paper); font-weight:500;}
+  .hero-links{margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; position:relative; z-index:2;}
+  .btn{
+    font-family:'IBM Plex Mono'; font-size:13px; padding:10px 18px; border-radius:3px;
+    text-decoration:none; border:1px solid var(--hairline); transition:all .18s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--amber); color:#1a1408; border-color:var(--amber); font-weight:600;}
+  .btn-primary:hover{background:#f0b660;}
+  .btn-ghost{color:var(--steel-300);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--paper);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0; position:relative; z-index:1;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px;}
+  .section-num{font-family:'IBM Plex Mono'; color:var(--amber-dim); font-size:14px;}
+  h2{font-size:22px; font-weight:600; letter-spacing:-0.01em;}
+  .divider{border:none; border-top:1px solid var(--hairline);}
+
+  /* ---------- FOCUS ---------- */
+  .focus-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px;}
+  @media (max-width:760px){ .focus-grid{grid-template-columns:1fr;} }
+  .focus-text p{color:var(--steel-300); font-size:15.5px; margin-bottom:14px;}
+  .focus-text strong{color:var(--paper); font-weight:600;}
+  .stat-card{
+    background:var(--graphite-800); border:1px solid var(--hairline); border-radius:6px;
+    padding:20px 22px; margin-bottom:12px;
+  }
+  .stat-num{font-family:'IBM Plex Mono'; font-size:26px; font-weight:600; color:var(--amber);}
+  .stat-label{font-size:13px; color:var(--steel-400); margin-top:4px;}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-card{
+    background:var(--graphite-800); border:1px solid var(--hairline); border-radius:8px;
+    padding:26px 28px; margin-bottom:18px; transition:border-color .18s;
+  }
+  .proj-card:hover{border-color:var(--cyan-dim);}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .proj-title{font-size:17px; font-weight:600;}
+  .proj-tag{
+    font-family:'IBM Plex Mono'; font-size:11px; padding:3px 9px; border-radius:20px;
+    border:1px solid var(--cyan-dim); color:var(--cyan); white-space:nowrap;
+  }
+  .proj-desc{color:var(--steel-300); font-size:14.5px; margin:12px 0 16px; max-width:640px;}
+  .proj-metrics{display:flex; gap:22px; flex-wrap:wrap; margin-bottom:14px;}
+  .metric{font-family:'IBM Plex Mono'; font-size:13px; color:var(--steel-400);}
+  .metric b{color:var(--paper); font-size:15px;}
+  .proj-link{font-family:'IBM Plex Mono'; font-size:13px; color:var(--amber); text-decoration:none;}
+  .proj-link:hover{text-decoration:underline;}
+
+  /* ---------- TIMELINE (real chronological sequence) ---------- */
+  .timeline{border-left:1px solid var(--hairline); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 34px 28px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute; left:-5px; top:2px; width:9px; height:9px; border-radius:50%;
+    background:var(--graphite-950); border:2px solid var(--amber);
+  }
+  .tl-date{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--cyan);}
+  .tl-title{font-weight:600; margin-top:4px; font-size:15.5px;}
+  .tl-desc{color:var(--steel-400); font-size:14px; margin-top:4px;}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub{padding:16px 0; border-bottom:1px solid var(--hairline);}
+  .pub:last-child{border-bottom:none;}
+  .pub-title{font-size:15px; font-weight:500;}
+  .pub-meta{font-size:13px; color:var(--steel-400); margin-top:4px;}
+  .pub-links{margin-top:8px; display:flex; gap:16px;}
+  .pub-links a{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--amber); text-decoration:none;}
+  .pub-links a:hover{text-decoration:underline;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:56px 0 48px; border-top:1px solid var(--hairline); margin-top:24px;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  .footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-links a{font-family:'IBM Plex Mono'; font-size:13px; color:var(--steel-300); text-decoration:none;}
+  .footer-links a:hover{color:var(--amber);}
+  .footer-note{font-size:12.5px; color:var(--steel-400); margin-top:26px; font-family:'IBM Plex Mono';}
+
+  ::selection{background:var(--amber); color:#1a1408;}
+  @media (prefers-reduced-motion: reduce){ * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">VISHESH<span>_</span>TOMAR</div>
+    <div class="navlinks">
+      <a href="#focus">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#path">Path</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="latticeCanvas"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Cybersecurity Researcher</div>
+    <h1>Making aviation communication <em>quantum-safe</em>, one measured trade-off at a time.</h1>
+    <p class="hero-sub">I build and benchmark cryptographic security for LDACS — the next-generation
+      aviation data link — comparing classical algorithms against the new NIST post-quantum
+      standards to find where the real deployment costs are.</p>
+    <div class="hero-meta">
+      <span><b>MSc Cybersecurity</b> · Swansea University</span>
+      <span><b>Focus:</b> LDACS · ML-KEM · ML-DSA</span>
+      <span><b>Status:</b> Independent research</span>
+    </div>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="https://github.com/visheshtomar" target="_blank" rel="noopener">View GitHub &nbsp;→</a>
+      <a class="btn btn-ghost" href="#projects">See the research</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="focus">
+    <div class="section-head"><span class="section-num mono">01</span><h2>Research focus</h2></div>
+    <div class="focus-grid">
+      <div class="focus-text">
+        <p>Legacy aviation communication — VHF voice, ACARS, ADS-B — was built with
+          <strong>no encryption or authentication</strong>. LDACS, the ICAO-standardised
+          replacement, closes that gap, but its radio link has strict bandwidth and
+          real-time constraints that any added security must respect.</p>
+        <p>My work implements classical (AES-256, RSA-2048, Diffie–Hellman) and
+          post-quantum (ML-KEM, ML-DSA) cryptographic protection inside LDACS's Sub-Network
+          Protocol layer, and measures the real cost of each — on identical hardware, so the
+          comparison is fair. This is a <strong>software-level, proof-of-concept
+          implementation</strong> — an emulation on general-purpose hardware, not a
+          hardware-validated or deployed system.</p>
+        <p>The finding that matters: <strong>post-quantum cryptography's cost here is
+          dominated by message size, not computation</strong> — a signature roughly
+          13× larger reframes the whole migration question toward bandwidth, not speed.</p>
+      </div>
+      <div>
+        <div class="stat-card"><div class="stat-num">~8×</div><div class="stat-label">larger packet size under post-quantum crypto (100 B message)</div></div>
+        <div class="stat-card"><div class="stat-num">~13×</div><div class="stat-label">larger digital signature (ML-DSA-65 vs. RSA-2048)</div></div>
+        <div class="stat-card"><div class="stat-num">40×+</div><div class="stat-label">faster key agreement (ML-KEM-768 vs. classical Diffie–Hellman)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="projects">
+    <div class="section-head"><span class="section-num mono">02</span><h2>Featured projects</h2></div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-title">LDACS SNP-Layer Security (Classical)</div>
+        <div class="proj-tag">AES-256 · RSA-2048 · DH</div>
+      </div>
+      <div class="proj-desc">A corrected, verified implementation of classical cryptographic
+        protection for the LDACS protocol — encrypt-then-sign framing, per-packet random IVs,
+        real 2048-bit Diffie–Hellman with forward secrecy — validated against MITM, message
+        injection, and impersonation attacks.</div>
+      <div class="proj-metrics">
+        <span class="metric"><b>11/11</b> tests passing</span>
+        <span class="metric"><b>3</b> attack scenarios defeated</span>
+        <span class="metric"><b>MIT</b> licensed</span>
+      </div>
+      <a class="proj-link" href="https://github.com/visheshtomar/ldacs-snp-security" target="_blank" rel="noopener">github.com/visheshtomar/ldacs-snp-security →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-title">Post-Quantum LDACS</div>
+        <div class="proj-tag">ML-KEM-768 · ML-DSA-65</div>
+      </div>
+      <div class="proj-desc">Extends the same protocol with the NIST-standardised
+        post-quantum algorithms, benchmarked directly against the classical baseline on
+        identical hardware — quantifying the real bandwidth and performance trade-off of
+        quantum-safe migration for a constrained aviation link.</div>
+      <div class="proj-metrics">
+        <span class="metric"><b>10/10</b> tests passing</span>
+        <span class="metric"><b>liboqs</b> / NIST FIPS 203 &amp; 204</span>
+        <span class="metric"><b>MIT</b> licensed</span>
+      </div>
+      <a class="proj-link" href="https://github.com/visheshtomar/pqc-ldacs" target="_blank" rel="noopener">github.com/visheshtomar/pqc-ldacs →</a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="path">
+    <div class="section-head"><span class="section-num mono">03</span><h2>Path</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2022 – 2024</div>
+        <div class="tl-title">MSc Cybersecurity (Merit) — Swansea University, UK</div>
+        <div class="tl-desc">Dissertation: classical cryptographic security for the LDACS SNP layer.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2026</div>
+        <div class="tl-title">Corrected &amp; open-sourced the classical implementation</div>
+        <div class="tl-desc">Fixed IV reuse, signature framing, and DH key agreement; added a full attack-simulation test suite.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2026</div>
+        <div class="tl-title">Extended to post-quantum cryptography</div>
+        <div class="tl-desc">Implemented and benchmarked ML-KEM / ML-DSA against the classical baseline.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">In progress</div>
+        <div class="tl-title">Seeking a PhD in quantum-safe aviation security</div>
+        <div class="tl-desc">Applying to doctoral programs, building on this benchmarking work as a research foundation.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="publications">
+    <div class="section-head"><span class="section-num mono">04</span><h2>Publications</h2></div>
+
+    <div class="pub">
+      <div class="pub-title">Analyzing Air-Ground-Space Communication Security in Aviation Networks</div>
+      <div class="pub-meta">MSc Dissertation — Swansea University, 2024</div>
+      <div class="pub-links">
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5149705" target="_blank" rel="noopener">SSRN</a>
+        <a href="https://www.researchgate.net/publication/389031268" target="_blank" rel="noopener">ResearchGate</a>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">Development and Implementation of Blockchain-Based Transactions in the Real-Estate Industry</div>
+      <div class="pub-meta">INT-JECSE, Vol. 14, Issue 2, 2022 — First Author</div>
+      <div class="pub-links">
+        <a href="https://www.researchgate.net/publication/360911967" target="_blank" rel="noopener">ResearchGate</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="https://github.com/visheshtomar" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/visheshtomar" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.researchgate.net/profile/Vishesh-Tomar" target="_blank" rel="noopener">ResearchGate</a>
+        <a href="mailto:tomarvishesh042@gmail.com">Email</a>
+      </div>
+      <div class="mono" style="font-size:13px; color:var(--steel-400);" id="contact">India</div>
+    </div>
+    <div class="footer-note">Built and maintained by Vishesh Tomar.</div>
+  </div>
+</footer>
+
+<script>
+// Signature visual: a lattice of points (lattice-based cryptography) with a
+// sine wave sweeping through it (LDACS OFDM radio signal). Respects reduced motion.
+(function(){
+  const canvas = document.getElementById('latticeCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const spacing = 42;
+  let t = 0;
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const cols = Math.ceil(w/spacing)+2;
+    const rows = Math.ceil(h/spacing)+2;
+
+    for(let i=0;i<cols;i++){
+      for(let j=0;j<rows;j++){
+        const x = i*spacing;
+        const y = j*spacing;
+        const wave = Math.sin((x*0.02) + (reduce?0:t*0.02)) * 10;
+        const yy = y + wave;
+        const dist = Math.abs(wave)/10;
+
+        ctx.beginPath();
+        ctx.arc(x, yy, 1.6, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(95,179,179,${0.10 + dist*0.35})`;
+        ctx.fill();
+
+        if(i < cols-1){
+          const x2 = (i+1)*spacing;
+          const wave2 = Math.sin((x2*0.02) + (reduce?0:t*0.02)) * 10;
+          const yy2 = y + wave2;
+          ctx.beginPath();
+          ctx.moveTo(x, yy); ctx.lineTo(x2, yy2);
+          ctx.strokeStyle = `rgba(232,169,74,${0.05 + dist*0.10})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    if(!reduce){ t += 1; requestAnimationFrame(draw); }
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>
